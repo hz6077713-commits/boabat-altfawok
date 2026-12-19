@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <title>بوابة التفوق - إعداد أحمد عثمان | تالتة إعدادي (منهج 2027 المعتمد)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            indigo: '#1e1b4b',
+                            primary: '#312e81',
+                            accent: '#4f46e5',
+                            gold: '#f59e0b',
+                            goldLight: '#fbbf24',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- 1. Top Gold Badge Banner -->
+    <div class="bg-gradient-to-l from-amber-500 via-amber-400 to-yellow-400 text-slate-950 py-2.5 px-4 text-center text-xs sm:text-sm font-extrabold shadow-sm">
+        <i class="fa-solid fa-crown ml-1"></i>
+        بوابة التفوق - إعداد أحمد عثمان | محدث وفق منهج الصف الثالث الإعدادي 2027 المعتمد (70 نموذج PDF • اختبار مستقل لكل مادة)
+    </div>
+
+    <!-- 2. Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-indigo to-brand-accent flex items-center justify-center text-amber-300 shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-black text-brand-indigo leading-tight">بوابة التفوق</span>
+                        <span class="block text-xs font-bold text-amber-600">إعداد أحمد عثمان • منهج 2027</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 font-bold text-slate-600 text-sm">
+                    <a href="#home" class="hover:text-brand-accent transition-colors">الرئيسية</a>
+                    <a href="#models-section" class="hover:text-brand-accent transition-colors">بنك النماذج (70 نموذج PDF)</a>
+                    <a href="#quiz-section" class="hover:text-brand-accent transition-colors">الاختبارات الإلكترونية (مادة بمادة)</a>
+                    <a href="#add-model-section" class="hover:text-brand-accent transition-colors">إضافة نموذج</a>
+                </nav>
+
+                <!-- Action Button & Mobile Toggle -->
+                <div class="flex items-center gap-2">
+                    <a href="#add-model-section" class="bg-brand-gold hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span class="hidden sm:inline">إضافة نموذج جديد</span>
+                    </a>
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-bold text-slate-700">الرئيسية</a>
+            <a href="#models-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-bold text-slate-700">بنك النماذج (70 نموذج PDF)</a>
+            <a href="#quiz-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-bold text-slate-700">الاختبارات الإلكترونية (مادة بمادة)</a>
+            <a href="#add-model-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-bold text-slate-700">إضافة نموذج جديد</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- 3. Hero Section -->
+        <section id="home" class="relative bg-gradient-to-br from-brand-dark via-brand-indigo to-indigo-900 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_left,_#fbbf24_0%,_transparent_50%)]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center relative z-10">
+                <span class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-5 border border-amber-400/40">
+                    <i class="fa-solid fa-certificate"></i>
+                    محدث وفق منهج 2027 المعتمد • إعداد أحمد عثمان
+                </span>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-4">
+                    بوابة التفوق - إعداد أحمد عثمان
+                </h1>
+                <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                    المنصة الشاملة للصف الثالث الإعدادي: <strong class="text-amber-300">70 نموذجاً استرشادياً بصيغة PDF</strong> (10 نماذج لكل مادة، وكل نموذج 30 سؤالاً كاملاً) مع <strong class="text-emerald-300">اختبار إلكتروني مستقل لكل مادة على حدة</strong>.
+                </p>
+
+                <!-- Hero Actions -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <a href="#models-section" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-7 py-3.5 rounded-2xl font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf"></i> تصفح الـ 70 نموذجاً (PDF)
+                    </a>
+                    <a href="#quiz-section" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-file"></i> ابدأ اختبار مادتك الآن
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <span class="block text-2xl sm:text-3xl font-black text-amber-300">7</span>
+                        <span class="text-xs text-indigo-100 font-semibold">مواد دراسية</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <span id="stat-total-models" class="block text-2xl sm:text-3xl font-black text-emerald-300">70</span>
+                        <span class="text-xs text-indigo-100 font-semibold">نموذج PDF متكامل</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <span class="block text-2xl sm:text-3xl font-black text-white">30</span>
+                        <span class="text-xs text-indigo-100 font-semibold">سؤالاً في كل نموذج</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <span class="block text-2xl sm:text-3xl font-black text-sky-300">2100</span>
+                        <span class="text-xs text-indigo-100 font-semibold">سؤال استرشادي</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Mock Exam Models Section (70 Models with Pagination & Filters) -->
+        <section id="models-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4">
+                <div>
+                    <span class="inline-block bg-indigo-100 text-brand-indigo px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                        <i class="fa-solid fa-layer-group ml-1"></i> بنك النماذج الاسترشادية (منهج 2027)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-brand-dark">70 نموذجاً استرشادياً جاهزاً للتحميل (PDF)</h2>
+                    <p id="models-count-label" class="text-slate-500 mt-1 text-sm">10 نماذج لكل مادة • كل نموذج يتكون من 30 سؤالاً (12 اختياري + 10 صح وغلط + 8 مقالي)</p>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                    <input id="models-search" type="text" oninput="onSearchModels(this.value)" placeholder="ابحث برقم النموذج أو المادة..." class="w-full pr-11 pl-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-brand-accent shadow-sm">
+                </div>
+            </div>
+
+            <!-- Subject Filter Pills -->
+            <div id="subject-filter-pills" class="flex flex-wrap gap-2 mb-8">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Models Grid -->
+            <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="models-empty" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+                <i class="fa-regular fa-folder-open text-5xl text-slate-300 mb-3"></i>
+                <h3 class="text-lg font-bold text-slate-700">لا توجد نماذج مطابقة لبحثك</h3>
+                <button type="button" onclick="resetModelsFilter()" class="mt-4 bg-brand-indigo text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-indigo-900">عرض جميع النماذج</button>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="models-pagination" class="flex flex-wrap justify-center items-center gap-2 mt-10">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- 5. Dedicated Subject Electronic Quizzes Section (NO Mixed Quiz!) -->
+        <section id="quiz-section" class="bg-slate-100 border-y border-slate-200 py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-bullseye ml-1"></i> اختبار مستقل لكل مادة على حدة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-brand-dark">الاختبارات الإلكترونية التفاعلية (مادة بمادة)</h2>
+                    <p class="text-slate-600 mt-2 text-sm max-w-2xl mx-auto">اختر المادة التي تريد اختبار نفسك فيها — كل اختبار يحتوي حصرياً على أسئلة المادة المختارة فقط (اختيار من متعدد + صح أم خطأ + أسئلة مقالية مع نموذج الإجابة والتقييم الذاتي).</p>
+                </div>
+
+                <!-- Dynamic Quiz Area (Subject Selection Cards OR Active Quiz OR Score Report) -->
+                <div id="quiz-container">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Add New Custom Model Section -->
+        <section id="add-model-section" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-brand-indigo to-indigo-800 text-white px-6 py-5">
+                    <h2 class="text-xl sm:text-2xl font-black flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-amber-300"></i> إضافة نموذج استرشادي جديد
+                    </h2>
+                    <p class="text-indigo-100 text-sm mt-1">أضف نموذجاً مخصصاً لأي مادة ليظهر فوراً في بنك النماذج مع إمكانية معاينته وتحميله كـ PDF</p>
+                </div>
+                <form id="add-model-form" onsubmit="handleAddCustomModel(event)" class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">عنوان النموذج *</label>
+                        <input id="custom-model-title" type="text" required placeholder="مثال: النموذج الاسترشادي الإضافي - مراجعة ليلة الامتحان" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-accent focus:outline-none text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">المادة الدراسية *</label>
+                            <select id="custom-model-subject" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-brand-accent focus:outline-none text-sm"></select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">الفصل الدراسي *</label>
+                            <select id="custom-model-term" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-brand-accent focus:outline-none text-sm">
+                                <option value="الترم الأول 2027">الترم الأول 2027</option>
+                                <option value="الترم الثاني 2027">الترم الثاني 2027</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظات أو وصف النموذج</label>
+                        <input id="custom-model-desc" type="text" placeholder="وصف مختصر لمحتوى النموذج" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-accent focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">أسئلة إضافية مخصصة (سطر لكل سؤال - يُستكمل تلقائياً إلى 30 سؤالاً إن أردت)</label>
+                        <textarea id="custom-model-questions" rows="3" placeholder="اكتب سؤالك هنا..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-accent focus:outline-none text-sm"></textarea>
+                    </div>
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="bg-brand-gold hover:bg-amber-600 text-slate-950 px-7 py-3 rounded-xl font-black text-sm shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> حفظ وإضافة النموذج للموقع
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-slate-300 py-10 mt-auto border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center items-center gap-2 mb-2">
+                <i class="fa-solid fa-graduation-cap text-amber-400 text-2xl"></i>
+                <span class="text-white font-black text-xl">بوابة التفوق - إعداد أحمد عثمان</span>
+            </div>
+            <p class="text-sm text-amber-300 font-bold mb-2">محدث وفق منهج الصف الثالث الإعدادي 2027 المعتمد</p>
+            <p class="text-xs text-slate-400">جميع النماذج الاسترشادية (70 نموذج PDF) والاختبارات الإلكترونية المستقلة لكل مادة مجمعة ومنسقة لخدمة طلابنا.</p>
+        </div>
+    </footer>
+
+    <!-- Preview Modal (Shows all 30 Questions cleanly) -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-brand-indigo text-white px-6 py-4 flex justify-between items-center border-b-2 border-brand-gold">
+                <div>
+                    <h3 id="modal-title" class="font-black text-lg sm:text-xl">عنوان النموذج</h3>
+                    <p id="modal-meta" class="text-xs text-amber-300 font-bold mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closePreviewModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-6 text-slate-800 leading-relaxed bg-slate-50">
+                <!-- 30 Questions rendered by JS -->
+            </div>
+            <div class="bg-white px-6 py-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                <button type="button" id="modal-toggle-ans" onclick="toggleModalAnswers()" class="text-sm font-extrabold text-brand-emerald hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-eye"></i> إظهار نموذج الإجابة
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-100">إغلاق</button>
+                    <button type="button" onclick="downloadCurrentModalPDF()" class="px-5 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-600 text-white text-sm font-extrabold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-file-pdf"></i> تحميل PDF (30 سؤالاً)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-brand-dark text-white px-6 py-3 rounded-2xl shadow-2xl border border-amber-400/50 text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-text">تم بنجاح</span>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. SUBJECTS DATA (7 Core Subjects - 2027 Curriculum)
+        ===================================================================== */
+        const subjects = [
+            { id: 'arabic', name: 'اللغة العربية', short: 'عربي', icon: 'fa-book-open', grad: 'from-emerald-600 to-teal-700', lightBg: 'bg-emerald-50', textColor: 'text-emerald-700', border: 'border-emerald-200', desc: 'القراءة، النصوص، النحو، القصة والتعبير' },
+            { id: 'english', name: 'اللغة الإنجليزية', short: 'إنجليزي', icon: 'fa-language', grad: 'from-sky-600 to-blue-700', lightBg: 'bg-sky-50', textColor: 'text-sky-700', border: 'border-sky-200', desc: 'Grammar, Vocabulary, Dialogue & Paragraph' },
+            { id: 'math', name: 'الرياضيات', short: 'رياضيات', icon: 'fa-square-root-variable', grad: 'from-indigo-600 to-violet-700', lightBg: 'bg-indigo-50', textColor: 'text-indigo-700', border: 'border-indigo-200', desc: 'الجبر والإحصاء وحساب المثلثات والهندسة' },
+            { id: 'science', name: 'العلوم', short: 'علوم', icon: 'fa-flask', grad: 'from-purple-600 to-fuchsia-700', lightBg: 'bg-purple-50', textColor: 'text-purple-700', border: 'border-purple-200', desc: 'الحركة، المرايا والعدسات، الكون والوراثة' },
+            { id: 'social', name: 'الدراسات الاجتماعية', short: 'دراسات', icon: 'fa-earth-africa', grad: 'from-amber-500 to-orange-600', lightBg: 'bg-amber-50', textColor: 'text-amber-800', border: 'border-amber-200', desc: 'جغرافيا العالم وتاريخ مصر الحديث' },
+            { id: 'religion', name: 'التربية الدينية', short: 'دين', icon: 'fa-mosque', grad: 'from-teal-600 to-emerald-700', lightBg: 'bg-teal-50', textColor: 'text-teal-700', border: 'border-teal-200', desc: 'القرآن الكريم، الحديث الشريف، العقيدة والسيرة' },
+            { id: 'computer', name: 'الحاسب الآلي', short: 'حاسب آلي', icon: 'fa-laptop-code', grad: 'from-slate-700 to-slate-900', lightBg: 'bg-slate-100', textColor: 'text-slate-700', border: 'border-slate-300', desc: 'خرائط التدفق، حل المشكلات وفيجوال بيزك' }
+        ];
+
+        const ordinalNames = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+
+        /* =====================================================================
+           2. SUBJECT QUESTION BANKS (Curriculum-Aligned for Quizzes & 70 Models)
+        ===================================================================== */
+        const subjectQuizBank = {
+            arabic: {
+                mcq: [
+                    { q: 'مضاد كلمة (هوناً) في قوله تعالى: "يمشون على الأرض هوناً" هو:', options: ['تكبراً واختيالاً', 'بسرعة شديدة', 'بتواضع وخضوع', 'بهدوء وسكينة'], correct: 0, exp: 'هوناً تعني بسكينة وتواضع ووقار، ومضادها تكبراً واختيالاً.' },
+                    { q: 'في جملة "نعم طالباً المجتهد"، إعراب كلمة (طالباً) هو:', options: ['فاعل مرفوع', 'مبتدأ مؤخر', 'تمييز منصوب', 'مفعول به منصوب'], correct: 2, exp: 'الاسم النكرة المنصوب بعد نعم وبئس يعرب تمييزاً منصوباً.' },
+                    { q: 'معنى كلمة (غراماً) في قوله تعالى: "إن عذابها كان غراماً" هو:', options: ['سريعاً', 'لازماً لا يفارق', 'مؤقتاً', 'خفيفاً'], correct: 1, exp: 'غراماً أي ملازماً لصاحبه لا يفارقه.' },
+                    { q: 'الفعل (حبّذا) يتكون من فعل المدح (حبّ) والفاعل وهو:', options: ['ضمير مستتر', 'اسم الإشارة (ذا)', 'الاسم الظاهر بعده', 'تاء الفاعل'], correct: 1, exp: 'اسم الإشارة (ذا) مبني في محل رفع فاعل.' },
+                    { q: 'نوع المنادى في قولنا: "يا طلاب العلم اجتهدوا" هو:', options: ['مضاف', 'شبيه بالمضاف', 'نكرة مقصودة', 'علم مفرد'], correct: 0, exp: 'لأنه أضيف إلى معرفة (العلم) وحكمه النصب.' },
+                    { q: 'اسم الفاعل من الفعل الثلاثي (صام) هو:', options: ['مصوم', 'صائم', 'صيام', 'أصوم'], correct: 1, exp: 'الفعل الأجوف يقلب حرف العلة همزة في اسم الفاعل.' }
+                ],
+                tf: [
+                    { q: 'كلمة (مصر) من الأسماء الممنوعة من الصرف، ويجوز صرفها أو منعها.', correct: true, exp: 'صحيحة؛ لأنها علم مؤنث ثلاثي ساكن الوسط.' },
+                    { q: 'اختارت شجر الدر القاضي بدر الدين الزرزاري لأنه ضعيف الحجة.', correct: false, exp: 'خطأ؛ اختارته للباقته وفصاحته وشجاعته.' },
+                    { q: 'المنادى النكرة المقصودة يُبنى على ما يُرفع به في محل نصب.', correct: true, exp: 'صحيحة؛ مثل يا طالبُ اجتهد.' },
+                    { q: 'البدل المطابق يُعرف أيضاً باسم بدل كل من كل.', correct: true, exp: 'صحيحة؛ مثل جاء الخليفةُ عمرُ.' }
+                ],
+                essay: [
+                    { q: 'علل: لجوء شجر الدر إلى الخوارزمية لفك حصار سنجار وآمد؟', model: 'لأنهم أهلها وعشيرتها ذوو القوة والبأس، واستمالتهم بحكمتها لنصرة زوجها نجم الدين.' },
+                    { q: 'من نص عباد الرحمن: اذكر صفتين من صفات عباد الرحمن كما ورد في الآيات.', model: 'يمشون على الأرض هوناً وتواضعاً، وإذا خاطبهم الجاهلون قالوا سلاماً.' },
+                    { q: 'استخرج البدل وبين نوعه: "قرأت الكتابَ نصفَه".', model: 'البدل هو (نصفَه)، ونوعه بدل بعض من كل.' }
+                ]
+            },
+            english: {
+                mcq: [
+                    { q: 'The train to Alexandria ........ at 7:00 AM tomorrow.', options: ['leave', 'leaves', 'leaving', 'left'], correct: 1, exp: 'Present simple is used for fixed timetables.' },
+                    { q: 'The library is ........ the bank and the post office.', options: ['next', 'between', 'opposite', 'behind'], correct: 1, exp: 'We use "between" for two places.' },
+                    { q: 'While I ........ my homework, my friend called me.', options: ['do', 'did', 'was doing', 'am doing'], correct: 2, exp: 'Past continuous follows "while" for an ongoing action.' },
+                    { q: 'Neither Ali ........ Omar went to the club yesterday.', options: ['or', 'nor', 'and', 'but'], correct: 1, exp: 'The correlative pair is neither ... nor.' },
+                    { q: 'This bridge ........ in 2020.', options: ['built', 'builds', 'was built', 'is building'], correct: 2, exp: 'Past simple passive: was/were + past participle.' },
+                    { q: 'You ........ look left and right before crossing the road.', options: ['must', 'mustn\'t', 'shouldn\'t', 'didn\'t'], correct: 0, exp: '"Must" expresses strong necessity/rule.' }
+                ],
+                tf: [
+                    { q: 'We use "on" with days of the week like "on Monday".', correct: true, exp: 'Correct! Days take the preposition "on".' },
+                    { q: 'The opposite of the word "ancient" is "modern".', correct: true, exp: 'Correct! Ancient means very old, modern means new.' },
+                    { q: 'After "look forward to", we use the infinitive verb without -ing.', correct: false, exp: 'False! We use verb + -ing after "look forward to".' },
+                    { q: '"Since" is used before a starting point in time like "since 2015".', correct: true, exp: 'Correct! While "for" is used for a duration.' }
+                ],
+                essay: [
+                    { q: 'Write a sentence giving advice to a friend about studying.', model: 'You should make a study timetable and revise every day.' },
+                    { q: 'Rewrite using passive voice: "Ahmed wrote a nice story."', model: 'A nice story was written by Ahmed.' },
+                    { q: 'Write a short greeting sentence to start an informal email to a friend.', model: 'Dear Ali, How are you? I hope you are doing well.' }
+                ]
+            },
+            math: {
+                mcq: [
+                    { q: 'إذا كان ميل الخط المستقيم يساوي صفراً، فإنه:', options: ['يوازي محور الصادات', 'يوازي محور السينات', 'يمر بنقطة الأصل', 'يصنع زاوية 45'], correct: 1, exp: 'ميل المستقيم الموازي لمحور السينات يساوي صفراً دائماً.' },
+                    { q: 'البعد بين النقطتين (0 ، 0) و (3 ، 4) يساوي:', options: ['7 وحدات', '5 وحدات', '12 وحدة', '1 وحدة'], correct: 1, exp: 'جذر(9 + 16) = جذر(25) = 5 وحدات طول.' },
+                    { q: 'قيمة جا 30° تساوي:', options: ['1', '0.5', 'جذر3 / 2', 'صفر'], correct: 1, exp: 'من النسب المثلثية للزوايا الخاصة: جا 30° = 1/2.' },
+                    { q: 'إذا كان (س - 1 ، 11) = (8 ، ص + 3) فإن س تساوي:', options: ['7', '8', '9', '10'], correct: 2, exp: 'س - 1 = 8 إذن س = 9.' },
+                    { q: 'الوسط الحسابي للقيم 8 ، 9 ، 7 ، 6 ، 5 هو:', options: ['6', '7', '8', '5'], correct: 1, exp: 'مجموع القيم 35 ÷ عددها 5 = 7.' },
+                    { q: 'إذا كان ظا هـ = 1 حيث هـ زاوية حادة، فإن قياس زاوية هـ يساوي:', options: ['30°', '45°', '60°', '90°'], correct: 1, exp: 'ظا 45° = 1.' }
+                ],
+                tf: [
+                    { q: 'النقطة (-2 ، 5) تقع في الربع الثاني من المستوى الإحداثي.', correct: true, exp: 'صحيحة؛ إشارات الربع الثاني هي (سالب، موجب).' },
+                    { q: 'الوسيط هو القيمة الأكثر تكراراً بين مجموعة من القيم.', correct: false, exp: 'خطأ؛ القيمة الأكثر تكراراً هي المنوال.' },
+                    { q: 'إذا تعامد مستقيمان فإن حاصل ضرب ميليهما يساوي (-1).', correct: true, exp: 'صحيحة؛ م1 × م2 = -1.' },
+                    { q: 'المدى هو أبسط مقاييس التشتت ويساوي أكبر قيمة + أصغر قيمة.', correct: false, exp: 'خطأ؛ المدى = أكبر قيمة - أصغر قيمة.' }
+                ],
+                essay: [
+                    { q: 'إذا كانت د(س) = 3س - 6، اشرح خطوات إيجاد نقطة تقاطعها مع محور السينات.', model: 'نضع د(س) = 0 إذن 3س - 6 = 0 ومنها س = 2، فالنقطة هي (2 ، 0).' },
+                    { q: 'أوجد معادلة المستقيم الذي ميله 2 ويقطع من الجزء الموجب لمحور الصادات جزءاً طوله 5 وحدات.', model: 'المعادلة هي: ص = 2س + 5.' },
+                    { q: 'احسب منتصف القطعة المستقيمة الواصلة بين أ(2 ، 4) وب(6 ، 8).', model: 'المنتصف = ((2+6)/2 ، (4+8)/2) = (4 ، 6).' }
+                ]
+            },
+            science: {
+                mcq: [
+                    { q: 'وحدة قياس العجلة في النظام الدولي هي:', options: ['متر/ثانية', 'متر/ثانية²', 'كم/ساعة', 'ثانية/متر'], correct: 1, exp: 'العجلة = تغير السرعة ÷ الزمن، ووحدتها م/ث².' },
+                    { q: 'المرآة التي تكون دائماً صورة تقديرية ومعتدلة ومصغرة هي:', options: ['المرآة المقعرة', 'المرآة المستوية', 'المرآة المحدبة', 'المرآة الأسطوانية'], correct: 2, exp: 'المرآة المحدبة تفرق الأشعة وتكون صورة مصغرة دائماً.' },
+                    { q: 'تقع المجموعة الشمسية في إحدى الأذرع الحلزونية لمجرة:', options: ['درب التبانة', 'أندروميدا', 'المثلث', 'المقذوف'], correct: 0, exp: 'مجموعتنا الشمسية تتبع مجرة درب التبانة.' },
+                    { q: 'يحدث الانقسام الميوزي في الخلايا:', options: ['الجسدية', 'التناسلية (المناسل)', 'العصبية', 'الجلدية'], correct: 1, exp: 'الانقسام الميوزي يحدث في المناسل لإنتاج الأمشاج.' },
+                    { q: 'القطعة الضوئية التي تعالج قصر النظر هي:', options: ['عدسة محدبة', 'عدسة مقعرة', 'مرآة مستوية', 'مرآة مقعرة'], correct: 1, exp: 'العدسة المقعرة تفرق الأشعة فتتكون الصورة على الشبكية.' },
+                    { q: 'المسافة المقطوعة في اتجاه ثابت تُسمى:', options: ['السرعة', 'العجلة', 'الإزاحة', 'الكتلة'], correct: 2, exp: 'الإزاحة كمية متجهة تمثل أقصر خط مستقيم بين البداية والنهاية.' }
+                ],
+                tf: [
+                    { q: 'السرعة القياسية كمية فيزيائية متجهة تحتاج مقداراً واتجاهاً.', correct: false, exp: 'خطأ؛ يكفي لتحديدها مقدارها فقط.' },
+                    { q: 'الانقسام الميتوزي يحافظ على عدد الكروموسومات في الخلايا الناتجة.', correct: true, exp: 'صحيحة؛ ينتج خليتين بكل منهما (2N).' },
+                    { q: 'تتكون الصورة في المرآة المستوية حقيقية ومقلوبة.', correct: false, exp: 'خطأ؛ الصورة تقديرية ومعتدلة ومساوية للجسم.' },
+                    { q: 'مؤسس نظرية السديم لتفسير نشأة المجموعة الشمسية هو العالم لابلاس.', correct: true, exp: 'صحيحة؛ عالم الفلك الفرنسي بيير سيمون لابلاس.' }
+                ],
+                essay: [
+                    { q: 'علل: لا تتكون صورة لجسم موضوع عند بؤرة مرآة مقعرة؟', model: 'لأن الأشعة المنعكسة تنفذ متوازية إلى ما لا نهاية فلا تتلاقى.' },
+                    { q: 'سيارة تغيرت سرعتها من 10 م/ث إلى 30 م/ث خلال 4 ثوانٍ، احسب العجلة ونوعها.', model: 'جـ = (30 - 10) ÷ 4 = 5 م/ث² وهي عجلة منتظمة موجبة.' },
+                    { q: 'قارن بين الانقسام الميتوزي والانقسام الميوزي من حيث عدد الخلايا الناتجة.', model: 'الميتوزي ينتج خليتين (2N)، والميوزي ينتج 4 أمشاج (N).' }
+                ]
+            },
+            social: {
+                mcq: [
+                    { q: 'أعلى هضاب العالم وتُعرف بـ "سقف العالم" هي هضبة:', options: ['الدكن', 'البرازيل', 'التبت', 'إثيوبيا'], correct: 2, exp: 'هضبة التبت في وسط آسيا هي أعلى هضاب العالم.' },
+                    { q: 'أسس الزعيم مصطفى كامل عام 1900م جريدة:', options: ['المؤيد', 'اللواء', 'الأهرام', 'الوقائع المصرية'], correct: 1, exp: 'جريدة اللواء كانت منبراً للحركة الوطنية عام 1900م.' },
+                    { q: 'أطول أنهار قارة أوروبا ويصب في بحر قزوين هو نهر:', options: ['الراين', 'الدانوب', 'الفولجا', 'السين'], correct: 2, exp: 'نهر الفولجا أطول أنهار أوروبا ويصب في بحر قزوين.' },
+                    { q: 'تولّى محمد علي حكم مصر رسمياً عام:', options: ['1801م', '1805م', '1811م', '1840م'], correct: 1, exp: 'تولى محمد علي حكم مصر في مايو 1805م بإرادة شعبية.' },
+                    { q: 'تقع جبال الأنديز في غرب قارة:', options: ['آسيا', 'أوروبا', 'أمريكا الشمالية', 'أمريكا الجنوبية'], correct: 3, exp: 'جبال الأنديز تمتد على الساحل الغربي لأمريكا الجنوبية.' },
+                    { q: 'قائد معركة التل الكبير ضد الاحتلال البريطاني هو:', options: ['أحمد عرابي', 'سعد زغلول', 'مصطفى كامل', 'محمد فريد'], correct: 0, exp: 'أحمد عرابي قاد الجيش المصري في معركة التل الكبير 1882م.' }
+                ],
+                tf: [
+                    { q: 'تضيق السهول الساحلية غرب أمريكا الجنوبية لاقتراب جبال الأنديز من الساحل.', correct: true, exp: 'صحيحة؛ اقتراب الجبال من الساحل يؤدي لضيق السهول.' },
+                    { q: 'أُلغي الامتيازات الأجنبية في مصر بمقتضى معاهدة 1936م.', correct: true, exp: 'صحيحة؛ نصت معاهدة 1936م على إلغاء الامتيازات الأجنبية.' },
+                    { q: 'تُعد قارة أستراليا أكبر قارات العالم مساحةً.', correct: false, exp: 'خطأ؛ آسيا هي أكبر القارات، وأستراليا أصغرها.' },
+                    { q: 'نُفي سعد زغلول في المرة الأولى إلى جزيرة مالطا.', correct: true, exp: 'صحيحة؛ مما فجّر ثورة 1919م.' }
+                ],
+                essay: [
+                    { q: 'بم تفسر: قيام ثورة 1919م في مصر؟', model: 'بسبب ازدياد الوعي الوطني وإجراءات بريطانيا العنيفة ونفي سعد زغلول إلى مالطا.' },
+                    { q: 'بم تفسر: ضيق السهول الساحلية غرب أمريكا الجنوبية؟', model: 'بسبب اقتراب حافات جبال الأنديز من ساحل المحيط الهادي.' },
+                    { q: 'اذكر عملاً واحداً من أعمال الزعيم محمد فريد الوطنية.', model: 'أنشأ مدارس الشعب الليلية لتعليم العمال والفقراء مجاناً ورفض مد امتياز قناة السويس.' }
+                ]
+            },
+            religion: {
+                mcq: [
+                    { q: 'من أبرز صفات المؤمنين في مطلع سورة المؤمنون:', options: ['الخشوع في الصلاة', 'الإسراف في المال', 'الجدال بالباطل', 'التكبر على الناس'], correct: 0, exp: 'قال تعالى: قد أفلح المؤمنون الذين هم في صلاتهم خاشعون.' },
+                    { q: 'الزكاة ركن من أركان الإسلام:', options: ['الأول', 'الثاني', 'الثالث', 'الرابع'], correct: 2, exp: 'الزكاة هي الركن الثالث من أركان الإسلام الخمسة.' },
+                    { q: 'أمر الإسلام بالحفاظ على البيئة وعدم:', options: ['الزراعة', 'الإسراف في الماء', 'النظافة', 'غرس الأشجار'], correct: 1, exp: 'نهى الإسلام عن الإسراف في الماء ولو على نهر جارٍ.' },
+                    { q: 'من أركان الإيمان الستة الإيمان بـ:', options: ['القضاء والقدر', 'الصيام', 'الحج', 'الزكاة'], correct: 0, exp: 'الإيمان بالقضاء والقدر خيره وشره ركن من أركان الإيمان.' },
+                    { q: 'أول غزوة في الإسلام هي غزوة:', options: ['أحد', 'بدر', 'الخندق', 'خيبر'], correct: 1, exp: 'غزوة بدر الكبرى وقعت في السنة الثانية من الهجرة.' },
+                    { q: 'من آداب المسجد عند الدخول إليه:', options: ['رفع الصوت', 'صلاة تحية المسجد', 'الجري', 'التشاجر'], correct: 1, exp: 'يسن صلاة ركعتين تحية المسجد قبل الجلوس.' }
+                ],
+                tf: [
+                    { q: 'الإيمان بالقضاء والقدر يبعث في نفس المسلم الطمأنينة والرضا.', correct: true, exp: 'صحيحة؛ ويشجعه على الأخذ بالأسباب.' },
+                    { q: 'الإعراض عن اللغو من صفات المؤمنين المفلحين.', correct: true, exp: 'صحيحة؛ كما ورد في سورة المؤمنون.' },
+                    { q: 'يجوز للمسلم الإسراف في الطعام والشراب في الأعياد فقط.', correct: false, exp: 'خطأ؛ الإسراف منهي عنه في جميع الأوقات.' },
+                    { q: 'الصدق والأمانة من أهم أخلاق الرسول ﷺ قبل البعثة وبعدها.', correct: true, exp: 'صحيحة؛ وكان يُلقب بالصادق الأمين.' }
+                ],
+                essay: [
+                    { q: 'اذكر ثلاثاً من صفات المؤمنين في مطلع سورة المؤمنون.', model: 'الخشوع في الصلاة، الإعراض عن اللغو، إيتاء الزكاة.' },
+                    { q: 'ما أثر الإيمان بالقضاء والقدر على حياة الفرد؟', model: 'يبعث الطمأنينة والرضا والشجاعة ويدفع المسلم للأخذ بالأسباب والعمل.' },
+                    { q: 'ما واجب المسلم تجاه بيئته ومجتمعه؟', model: 'الحفاظ على النظافة، وعدم الإسراف في الماء، وغرس الأشجار، والتعاون على الخير.' }
+                ]
+            },
+            computer: {
+                mcq: [
+                    { q: 'الرمز الهندسي لعملية اتخاذ القرار في خرائط التدفق هو:', options: ['المستطيل', 'المعين', 'الدائرة', 'متوازي الأضلاع'], correct: 1, exp: 'شكل المعين (Decision) يُستخدم للتفرع واتخاذ القرار.' },
+                    { q: 'الرمز المستخدم لعمليات الإدخال والإخراج في خرائط التدفق هو:', options: ['الشكل البيضاوي', 'متوازي الأضلاع', 'المعين', 'المستطيل'], correct: 1, exp: 'متوازي الأضلاع يمثل Input / Output.' },
+                    { q: 'الخاصية التي تحدد النص الظاهر على أداة الزر Button هي:', options: ['Name', 'Text', 'Size', 'Color'], correct: 1, exp: 'الخاصية Text تغير النص الظاهر للمستخدم.' },
+                    { q: 'أول مرحلة من مراحل حل المشكلة هي:', options: ['التوثيق', 'تحديد المشكلة', 'تصميم البرنامج', 'الاختبار'], correct: 1, exp: 'تحديد المشكلة (Problem Definition) هي الخطوة الأولى.' },
+                    { q: 'الرمز البيضاوي في خرائط التدفق يُستخدم لتمثيل:', options: ['البداية والنهاية', 'العمليات الحسابية', 'اتخاذ القرار', 'الإدخال'], correct: 0, exp: 'يمثل Start / End.' },
+                    { q: 'تُستخدم نافذة الخصائص Properties Window في فيجوال بيزك لـ:', options: ['كتابة الكود', 'ضبط خصائص الأدوات', 'إغلاق البرنامج', 'حذف المشروع'], correct: 1, exp: 'تُستخدم لتعديل خصائص الأداة المحددة.' }
+                ],
+                tf: [
+                    { q: 'الخاصية Name في أداة Button تحدد النص الظاهر للمستخدم على الزر.', correct: false, exp: 'خطأ؛ الخاصية Text هي التي تحدد النص الظاهر.' },
+                    { q: 'المستطيل في خرائط التدفق يُستخدم لتمثيل العمليات الحسابية والمعالجة.', correct: true, exp: 'صحيحة؛ Process يُمثل بمستطيل.' },
+                    { q: 'مرحلة توثيق البرنامج تُعد المرحلة الأخيرة من مراحل حل المشكلة.', correct: true, exp: 'صحيحة؛ لتسهيل صيانة البرنامج وتطويره لاحقاً.' },
+                    { q: 'تسمح لغة Visual Basic.NET بتصميم واجهات رسومية GUI.', correct: true, exp: 'صحيحة؛ وهي من لغات البرمجة كائنية التوجه.' }
+                ],
+                essay: [
+                    { q: 'اذكر خطوات حل المشكلة بالترتيب.', model: '1. تحديد المشكلة. 2. إعداد خطوات الحل (الخوارزمية). 3. تصميم البرنامج. 4. اختبار البرنامج وتصحيح الأخطاء. 5. توثيق البرنامج.' },
+                    { q: 'ما الفرق بين الخاصية Name والخاصية Text في أدوات فيجوال بيزك؟', model: 'Name هو اسم الأداة المستخدم داخل الكود البرمجي، أما Text فهو النص الظاهر على الأداة للمستخدم.' },
+                    { q: 'اذكر فائدة واحدة لخرائط التدفق Flowcharts.', model: 'تيسر قراءة وفهم المشكلة وتساعد في توثيق البرنامج وشرحه للآخرين.' }
+                ]
+            }
+        };
+
+        /* =====================================================================
+           3. PROGRAMMATIC GENERATION OF 70 MODELS (10 per subject × 30 Q each)
+        ===================================================================== */
+        let allModels = [];
+
+        function build30QuestionsForModel(subjectId, modelNumber) {
+            const bank = subjectQuizBank[subjectId];
+            const mcqList = [];
+            const tfList = [];
+            const essayList = [];
+
+            // 12 MCQ
+            for (let i = 0; i < 12; i++) {
+                const src = bank.mcq[(i + modelNumber) % bank.mcq.length];
+                mcqList.push({
+                    num: i + 1,
+                    marks: 1,
+                    text: src.q,
+                    options: src.options.slice(),
+                    answer: src.options[src.correct] + ' (' + src.exp + ')'
+                });
+            }
+            // 10 True / False
+            for (let i = 0; i < 10; i++) {
+                const src = bank.tf[(i + modelNumber) % bank.tf.length];
+                tfList.push({
+                    num: 12 + i + 1,
+                    marks: 1,
+                    text: src.q,
+                    answer: (src.correct ? 'صح' : 'خطأ') + ' — ' + src.exp
+                });
+            }
+            // 8 Essay
+            for (let i = 0; i < 8; i++) {
+                const src = bank.essay[(i + modelNumber) % bank.essay.length];
+                essayList.push({
+                    num: 22 + i + 1,
+                    marks: 2,
+                    text: src.q,
+                    answer: src.model
+                });
+            }
+            return { mcq: mcqList, tf: tfList, essay: essayList };
+        }
+
+        function generateAll70Models() {
+            allModels = [];
+            let idCounter = 1;
+            subjects.forEach(function(sub) {
+                for (let n = 0; n < 10; n++) {
+                    const term = (n < 5) ? 'الترم الأول 2027' : 'الترم الثاني 2027';
+                    const qData = build30QuestionsForModel(sub.id, n);
+                    allModels.push({
+                        id: idCounter++,
+                        subjectId: sub.id,
+                        subjectName: sub.name,
+                        title: 'النموذج الاسترشادي ' + ordinalNames[n] + ' - ' + sub.name,
+                        term: term,
+                        desc: 'نموذج شامل وفق مواصفات منهج 2027 المعتمد (30 سؤالاً: 12 اختياري + 10 صح وغلط + 8 مقالي).',
+                        totalQuestions: 30,
+                        totalMarks: 38,
+                        questions: qData
+                    });
+                }
+            });
+        }
+
+        /* =====================================================================
+           4. MODELS FILTERING, PAGINATION, PREVIEW & PDF EXPORT
+        ===================================================================== */
+        let modelFilterSubject = 'all';
+        let modelSearchText = '';
+        let modelCurrentPage = 1;
+        const modelsPerPage = 9;
+        let currentModalModel = null;
+        let modalShowAnswers = false;
+
+        function getSubjectObj(id) {
+            return subjects.find(function(s) { return s.id === id; }) || subjects[0];
+        }
+
+        function renderSubjectFilterPills() {
+            const container = document.getElementById('subject-filter-pills');
+            let html = '<button type="button" onclick="setModelFilterSubject(\'all\')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition ' + (modelFilterSubject === 'all' ? 'bg-brand-indigo text-white border-brand-indigo shadow' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-accent') + '">جميع المواد (' + allModels.length + ')</button>';
+            subjects.forEach(function(s) {
+                const cnt = allModels.filter(function(m) { return m.subjectId === s.id; }).length;
+                const active = (modelFilterSubject === s.id);
+                html += '<button type="button" onclick="setModelFilterSubject(\'' + s.id + '\')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 ' + (active ? 'bg-brand-accent text-white border-brand-accent shadow' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-accent') + '">';
+                html += '<i class="fa-solid ' + s.icon + '"></i> ' + s.short + ' (' + cnt + ')</button>';
+            });
+            container.innerHTML = html;
+        }
+
+        function setModelFilterSubject(subId) {
+            modelFilterSubject = subId;
+            modelCurrentPage = 1;
+            renderSubjectFilterPills();
+            renderModelsGrid();
+        }
+
+        function onSearchModels(val) {
+            modelSearchText = (val || '').trim().toLowerCase();
+            modelCurrentPage = 1;
+            renderModelsGrid();
+        }
+
+        function resetModelsFilter() {
+            modelFilterSubject = 'all';
+            modelSearchText = '';
+            modelCurrentPage = 1;
+            document.getElementById('models-search').value = '';
+            renderSubjectFilterPills();
+            renderModelsGrid();
+        }
+
+        function goToModelsPage(page) {
+            modelCurrentPage = page;
+            renderModelsGrid();
+            document.getElementById('models-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderModelsGrid() {
+            const grid = document.getElementById('models-grid');
+            const empty = document.getElementById('models-empty');
+            const pag = document.getElementById('models-pagination');
+            const countLabel = document.getElementById('models-count-label');
+            document.getElementById('stat-total-models').textContent = allModels.length;
+
+            const filtered = allModels.filter(function(m) {
+                const matchSub = (modelFilterSubject === 'all' || m.subjectId === modelFilterSubject);
+                const matchQ = !modelSearchText || m.title.toLowerCase().indexOf(modelSearchText) !== -1 || m.subjectName.toLowerCase().indexOf(modelSearchText) !== -1 || m.term.toLowerCase().indexOf(modelSearchText) !== -1;
+                return matchSub && matchQ;
+            });
+
+            countLabel.textContent = 'عرض ' + filtered.length + ' نموذج من أصل ' + allModels.length + ' نموذج استرشادي (كل نموذج 30 سؤالاً)';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                pag.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            const totalPages = Math.ceil(filtered.length / modelsPerPage);
+            if (modelCurrentPage > totalPages) modelCurrentPage = totalPages;
+            const startIdx = (modelCurrentPage - 1) * modelsPerPage;
+            const pageItems = filtered.slice(startIdx, startIdx + modelsPerPage);
+
+            let html = '';
+            pageItems.forEach(function(m) {
+                const sub = getSubjectObj(m.subjectId);
+                html += '<div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between gap-4">';
+                html += '  <div>';
+                html += '    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">';
+                html += '      <span class="' + sub.lightBg + ' ' + sub.textColor + ' text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid ' + sub.icon + '"></i>' + sub.name + '</span>';
+                html += '      <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-full">' + m.term + '</span>';
+                html += '    </div>';
+                html += '    <h3 class="text-base sm:text-lg font-black text-brand-dark leading-snug">' + m.title + '</h3>';
+                html += '    <p class="text-xs text-slate-500 mt-2 leading-relaxed">' + m.desc + '</p>';
+                html += '    <div class="mt-3 flex items-center gap-3 text-xs font-bold text-slate-600">';
+                html += '      <span><i class="fa-solid fa-list-check text-brand-accent ml-1"></i> 30 سؤالاً</span>';
+                html += '      <span><i class="fa-solid fa-award text-amber-500 ml-1"></i> ' + m.totalMarks + ' درجة</span>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '  <div class="flex gap-2 pt-3 border-t border-slate-100">';
+                html += '    <button type="button" onclick="openPreviewModal(' + m.id + ')" class="flex-1 bg-brand-indigo hover:bg-indigo-900 text-white px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">';
+                html += '      <i class="fa-solid fa-eye"></i> معاينة (30)';
+                html += '    </button>';
+                html += '    <button type="button" onclick="downloadModelPDF(' + m.id + ')" class="flex-1 bg-brand-emerald hover:bg-emerald-600 text-white px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">';
+                html += '      <i class="fa-solid fa-file-pdf"></i> تحميل PDF';
+                html += '    </button>';
+                html += '  </div>';
+                html += '</div>';
+            });
+            grid.innerHTML = html;
+
+            // Pagination
+            if (totalPages <= 1) {
+                pag.innerHTML = '';
+                return;
+            }
+            let pHtml = '';
+            pHtml += '<button type="button" onclick="goToModelsPage(' + (modelCurrentPage - 1) + ')" ' + (modelCurrentPage === 1 ? 'disabled' : '') + ' class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 disabled:opacity-40"><i class="fa-solid fa-chevron-right ml-1"></i> السابق</button>';
+            for (let p = 1; p <= totalPages; p++) {
+                pHtml += '<button type="button" onclick="goToModelsPage(' + p + ')" class="w-9 h-9 rounded-xl text-xs font-extrabold border transition ' + (p === modelCurrentPage ? 'bg-brand-indigo text-white border-brand-indigo shadow' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-accent') + '">' + p + '</button>';
+            }
+            pHtml += '<button type="button" onclick="goToModelsPage(' + (modelCurrentPage + 1) + ')" ' + (modelCurrentPage === totalPages ? 'disabled' : '') + ' class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 disabled:opacity-40">التالي <i class="fa-solid fa-chevron-left mr-1"></i></button>';
+            pag.innerHTML = pHtml;
+        }
+
+        function openPreviewModal(modelId) {
+            const m = allModels.find(function(item) { return item.id === modelId; });
+            if (!m) return;
+            currentModalModel = m;
+            modalShowAnswers = false;
+            document.getElementById('modal-title').textContent = m.title;
+            document.getElementById('modal-meta').textContent = 'بوابة التفوق - إعداد أحمد عثمان • ' + m.term + ' • 30 سؤالاً (' + m.totalMarks + ' درجة)';
+            renderModalQuestions();
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        function renderModalQuestions() {
+            const m = currentModalModel;
+            if (!m) return;
+            const body = document.getElementById('modal-body');
+            const toggleBtn = document.getElementById('modal-toggle-ans');
+            toggleBtn.innerHTML = modalShowAnswers ? '<i class="fa-solid fa-eye-slash"></i> إخفاء نموذج الإجابة' : '<i class="fa-solid fa-eye"></i> إظهار نموذج الإجابة';
+
+            let html = '';
+            // Section 1: 12 MCQ
+            html += '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">';
+            html += '  <h4 class="font-black text-brand-indigo text-base border-b-2 border-indigo-100 pb-2 mb-4">أولاً: اختر الإجابة الصحيحة (12 سؤالاً × درجة واحدة = 12 درجة)</h4>';
+            html += '  <div class="space-y-3">';
+            m.questions.mcq.forEach(function(item) {
+                html += '    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm">';
+                html += '      <p class="font-bold text-slate-800">' + item.num + '. ' + item.text + '</p>';
+                html += '      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 text-xs text-slate-600">';
+                item.options.forEach(function(opt, i) {
+                    html += '<span class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">(' + (i + 1) + ') ' + opt + '</span>';
+                });
+                html += '      </div>';
+                if (modalShowAnswers) {
+                    html += '      <p class="mt-2 text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200">الإجابة: ' + item.answer + '</p>';
+                }
+                html += '    </div>';
+            });
+            html += '  </div>';
+            html += '</div>';
+
+            // Section 2: 10 True/False
+            html += '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">';
+            html += '  <h4 class="font-black text-purple-800 text-base border-b-2 border-purple-100 pb-2 mb-4">ثانياً: ضع علامة (✓) أو (✗) أمام العبارات الآتية (10 أسئلة × درجة = 10 درجات)</h4>';
+            html += '  <div class="space-y-2.5">';
+            m.questions.tf.forEach(function(item) {
+                html += '    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm">';
+                html += '      <p class="font-bold text-slate-800">' + item.num + '. ' + item.text + ' <span class="text-slate-400 font-normal">(   )</span></p>';
+                if (modalShowAnswers) {
+                    html += '      <p class="mt-2 text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200">الإجابة: ' + item.answer + '</p>';
+                }
+                html += '    </div>';
+            });
+            html += '  </div>';
+            html += '</div>';
+
+            // Section 3: 8 Essay
+            html += '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">';
+            html += '  <h4 class="font-black text-amber-800 text-base border-b-2 border-amber-100 pb-2 mb-4">ثالثاً: الأسئلة المقالية (8 أسئلة × درجتين = 16 درجة)</h4>';
+            html += '  <div class="space-y-3">';
+            m.questions.essay.forEach(function(item) {
+                html += '    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm">';
+                html += '      <p class="font-bold text-slate-800">' + item.num + '. ' + item.text + '</p>';
+                if (modalShowAnswers) {
+                    html += '      <p class="mt-2 text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200">الإجابة النموذجية: ' + item.answer + '</p>';
+                }
+                html += '    </div>';
+            });
+            html += '  </div>';
+            html += '</div>';
+
+            body.innerHTML = html;
+        }
+
+        function toggleModalAnswers() {
+            modalShowAnswers = !modalShowAnswers;
+            renderModalQuestions();
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        function downloadCurrentModalPDF() {
+            if (currentModalModel) downloadModelPDF(currentModalModel.id);
+        }
+
+        function downloadModelPDF(modelId) {
+            const m = allModels.find(function(item) { return item.id === modelId; });
+            if (!m) return;
+            const win = window.open('', '_blank');
+            if (!win) {
+                showToast('يرجى السماح بالنوافذ المنبثقة لحفظ ملف PDF');
+                return;
+            }
+            let doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + m.title + '</title>';
+            doc += '<style>body{font-family:Arial,Tahoma,sans-serif;padding:28px;color:#0f172a;line-height:1.7}header{border-bottom:3px solid #1e1b4b;padding-bottom:12px;margin-bottom:20px;text-align:center}h1{color:#1e1b4b;margin:0;font-size:22px}.subtitle{color:#b45309;font-weight:bold;font-size:14px;margin-top:4px}.meta{background:#f1f5f9;padding:8px 12px;border-radius:6px;font-size:13px;margin-top:10px}h2{color:#312e81;background:#eef2ff;padding:8px 12px;border-right:4px solid #f59e0b;font-size:16px;margin-top:22px}.q{margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed #cbd5e1;font-size:14px}.opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:13px;color:#334155}</style></head><body>';
+            doc += '<header><h1>بوابة التفوق - إعداد أحمد عثمان</h1><div class="subtitle">محدث وفق منهج الصف الثالث الإعدادي 2027 المعتمد</div>';
+            doc += '<div class="meta"><strong>' + m.title + '</strong> | ' + m.term + ' | عدد الأسئلة: 30 سؤالاً | الدرجة الكلية: ' + m.totalMarks + ' درجة</div></header>';
+
+            doc += '<h2>أولاً: اختر الإجابة الصحيحة (12 سؤالاً - 12 درجة)</h2>';
+            m.questions.mcq.forEach(function(item) {
+                doc += '<div class="q"><strong>' + item.num + '. ' + item.text + '</strong><div class="opts">';
+                item.options.forEach(function(o, i) { doc += '<span>(' + (i + 1) + ') ' + o + '</span>'; });
+                doc += '</div></div>';
+            });
+
+            doc += '<h2>ثانياً: ضع علامة (✓) أو (✗) أمام العبارات الآتية (10 أسئلة - 10 درجات)</h2>';
+            m.questions.tf.forEach(function(item) {
+                doc += '<div class="q">' + item.num + '. ' + item.text + ' ( &nbsp;&nbsp;&nbsp; )</div>';
+            });
+
+            doc += '<h2>ثالثاً: الأسئلة المقالية (8 أسئلة - 16 درجة)</h2>';
+            m.questions.essay.forEach(function(item) {
+                doc += '<div class="q">' + item.num + '. ' + item.text + '<br><br>........................................................................................................</div>';
+            });
+
+            doc += '<p style="text-align:center;margin-top:30px;font-size:12px;color:#475569;">مع تمنيات بوابة التفوق - إعداد أحمد عثمان بالنجاح والتفوق الدائم</p>';
+            doc += '<script>window.onload=function(){window.print();}<\/script></body></html>';
+            win.document.open();
+            win.document.write(doc);
+            win.document.close();
+        }
+
+        function handleAddCustomModel(event) {
+            event.preventDefault();
+            const title = document.getElementById('custom-model-title').value.trim();
+            const subId = document.getElementById('custom-model-subject').value;
+            const term = document.getElementById('custom-model-term').value;
+            const desc = document.getElementById('custom-model-desc').value.trim() || 'نموذج مخصص مضاف وفق منهج 2027 المعتمد (30 سؤالاً).';
+            const subObj = getSubjectObj(subId);
+            const qData = build30QuestionsForModel(subId, Math.floor(Math.random() * 10));
+
+            const extraLines = document.getElementById('custom-model-questions').value.trim();
+            if (extraLines) {
+                const lines = extraLines.split('\n').filter(function(l) { return l.trim().length > 0; });
+                if (lines.length > 0) {
+                    qData.essay[0].text = lines[0].trim();
+                }
+            }
+
+            allModels.unshift({
+                id: Date.now(),
+                subjectId: subId,
+                subjectName: subObj.name,
+                title: title,
+                term: term,
+                desc: desc,
+                totalQuestions: 30,
+                totalMarks: 38,
+                questions: qData
+            });
+
+            document.getElementById('add-model-form').reset();
+            modelFilterSubject = subId;
+            modelCurrentPage = 1;
+            renderSubjectFilterPills();
+            renderModelsGrid();
+            showToast('تمت إضافة النموذج الجديد بنجاح إلى ' + subObj.name);
+            document.getElementById('models-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           5. SEPARATE ELECTRONIC QUIZ PER SUBJECT (NO MIXING!)
+        ===================================================================== */
+        let activeQuizSubject = null;
+        let activeQuizQuestions = [];
+        let quizIndex = 0;
+        let quizResponses = {};
+        let quizSeconds = 0;
+        let quizTimerId = null;
+        let quizPaused = false;
+
+        function renderQuizSubjectSelection() {
+            clearInterval(quizTimerId);
+            activeQuizSubject = null;
+            const container = document.getElementById('quiz-container');
+            let html = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">';
+            subjects.forEach(function(s) {
+                const bank = subjectQuizBank[s.id];
+                const totalQ = bank.mcq.length + bank.tf.length + bank.essay.length;
+                html += '<div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4">';
+                html += '  <div>';
+                html += '    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ' + s.grad + ' text-white flex items-center justify-center text-2xl shadow-md mb-4"><i class="fa-solid ' + s.icon + '"></i></div>';
+                html += '    <h3 class="text-lg font-black text-brand-dark">' + s.name + '</h3>';
+                html += '    <p class="text-xs text-slate-500 mt-1 leading-relaxed">' + s.desc + '</p>';
+                html += '    <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold">';
+                html += '      <span class="bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full">' + bank.mcq.length + ' اختياري</span>';
+                html += '      <span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full">' + bank.tf.length + ' صح وغلط</span>';
+                html += '      <span class="bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full">' + bank.essay.length + ' مقالي</span>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '  <button type="button" onclick="startSubjectQuiz(\'' + s.id + '\')" class="w-full bg-brand-indigo hover:bg-indigo-900 text-white py-3 rounded-xl font-extrabold text-sm shadow transition flex items-center justify-center gap-2">';
+                html += '    <i class="fa-solid fa-play text-amber-300"></i> ابدأ اختبار ' + s.short + ' (' + totalQ + ')';
+                html += '  </button>';
+                html += '</div>';
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function startSubjectQuiz(subId) {
+            const sub = getSubjectObj(subId);
+            const bank = subjectQuizBank[subId];
+            activeQuizSubject = sub;
+            activeQuizQuestions = [];
+            quizResponses = {};
+            quizIndex = 0;
+
+            bank.mcq.forEach(function(item, i) {
+                activeQuizQuestions.push({ id: 'm' + i, type: 'mcq', question: item.q, options: item.options, correct: item.correct, exp: item.exp });
+            });
+            bank.tf.forEach(function(item, i) {
+                activeQuizQuestions.push({ id: 't' + i, type: 'tf', question: item.q, correct: item.correct, exp: item.exp });
+            });
+            bank.essay.forEach(function(item, i) {
+                activeQuizQuestions.push({ id: 'e' + i, type: 'essay', question: item.q, model: item.model });
+            });
+
+            quizSeconds = activeQuizQuestions.length * 90; // 1.5 min per question
+            quizPaused = false;
+            clearInterval(quizTimerId);
+            quizTimerId = setInterval(function() {
+                if (!quizPaused) {
+                    quizSeconds--;
+                    const el = document.getElementById('quiz-timer-el');
+                    if (el) el.textContent = formatTime(quizSeconds);
+                    if (quizSeconds <= 0) finishSubjectQuiz();
+                }
+            }, 1000);
+
+            renderActiveQuizQuestion();
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0');
+            const s = String(Math.max(0, sec) % 60).padStart(2, '0');
+            return m + ':' + s;
+        }
+
+        function toggleQuizPause() {
+            quizPaused = !quizPaused;
+            const btn = document.getElementById('quiz-pause-btn');
+            if (btn) btn.textContent = quizPaused ? 'استئناف' : 'إيقاف';
+        }
+
+        function getQuizScoreCount() {
+            let score = 0;
+            activeQuizQuestions.forEach(function(q) {
+                if (quizResponses[q.id] && quizResponses[q.id].isCorrect === true) score++;
+            });
+            return score;
+        }
+
+        function renderActiveQuizQuestion() {
+            const container = document.getElementById('quiz-container');
+            const q = activeQuizQuestions[quizIndex];
+            const ans = quizResponses[q.id];
+            const answeredCount = activeQuizQuestions.filter(function(item) { return quizResponses[item.id] && quizResponses[item.id].evaluated; }).length;
+            const progress = Math.round((answeredCount / activeQuizQuestions.length) * 100);
+            const score = getQuizScoreCount();
+
+            let typeLabel = (q.type === 'mcq') ? 'اختيار من متعدد' : (q.type === 'tf' ? 'صح أم خطأ' : 'سؤال مقالي');
+
+            let html = '<div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">';
+            // Header
+            html += '  <div class="bg-brand-indigo text-white px-6 py-4 flex flex-wrap justify-between items-center gap-3">';
+            html += '    <div class="flex items-center gap-3">';
+            html += '      <button type="button" onclick="renderQuizSubjectSelection()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-arrow-right ml-1"></i> تغيير المادة</button>';
+            html += '      <span class="font-black text-sm sm:text-base">اختبار مادة: ' + activeQuizSubject.name + '</span>';
+            html += '    </div>';
+            html += '    <div class="flex items-center gap-2 text-xs font-bold">';
+            html += '      <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full"><i class="fa-regular fa-clock ml-1"></i><span id="quiz-timer-el">' + formatTime(quizSeconds) + '</span> <button type="button" id="quiz-pause-btn" onclick="toggleQuizPause()" class="underline mr-1">' + (quizPaused ? 'استئناف' : 'إيقاف') + '</button></span>';
+            html += '      <span class="bg-emerald-500/20 text-emerald-200 px-3 py-1 rounded-full">الدرجة: ' + score + ' / ' + activeQuizQuestions.length + '</span>';
+            html += '    </div>';
+            html += '  </div>';
+            // Progress
+            html += '  <div class="w-full bg-slate-200 h-2"><div class="bg-gradient-to-l from-brand-emerald to-brand-accent h-2 transition-all duration-300" style="width:' + progress + '%"></div></div>';
+
+            // Body
+            html += '  <div class="p-6 sm:p-8">';
+            html += '    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">';
+            html += '      <div class="flex items-center gap-2">';
+            html += '        <span class="bg-indigo-100 text-brand-indigo text-xs font-extrabold px-3 py-1 rounded-full">سؤال ' + (quizIndex + 1) + ' من ' + activeQuizQuestions.length + '</span>';
+            html += '        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">' + typeLabel + '</span>';
+            html += '      </div>';
+            html += '      <button type="button" onclick="finishSubjectQuiz()" class="text-xs font-bold text-red-600 hover:underline"><i class="fa-solid fa-flag-checkered ml-1"></i> إنهاء وعرض التقرير</button>';
+            html += '    </div>';
+
+            html += '    <h3 class="text-lg sm:text-xl font-black text-slate-900 mb-6 leading-relaxed">' + q.question + '</h3>';
+
+            if (q.type === 'mcq') {
+                html += '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                q.options.forEach(function(opt, idx) {
+                    let cls = 'border-slate-200 hover:border-brand-accent hover:bg-indigo-50 text-slate-800';
+                    if (ans && ans.evaluated) {
+                        if (idx === q.correct) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900';
+                        else if (idx === ans.value) cls = 'border-red-500 bg-red-50 text-red-900';
+                        else cls = 'border-slate-100 text-slate-400 opacity-75';
+                    }
+                    html += '<button type="button" onclick="answerQuizMCQ(' + idx + ')" ' + (ans && ans.evaluated ? 'disabled' : '') + ' class="text-right p-4 rounded-2xl border-2 font-bold transition ' + cls + '"><span class="inline-block w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs text-center leading-6 ml-2">' + (idx + 1) + '</span>' + opt + '</button>';
+                });
+                html += '    </div>';
+            } else if (q.type === 'tf') {
+                let tCls = 'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-slate-800';
+                let fCls = 'border-slate-200 hover:border-red-500 hover:bg-red-50 text-slate-800';
+                if (ans && ans.evaluated) {
+                    if (q.correct === true) tCls = 'border-emerald-500 bg-emerald-50 text-emerald-900';
+                    else if (ans.value === true) tCls = 'border-red-500 bg-red-50 text-red-900';
+                    if (q.correct === false) fCls = 'border-emerald-500 bg-emerald-50 text-emerald-900';
+                    else if (ans.value === false) fCls = 'border-red-500 bg-red-50 text-red-900';
+                }
+                html += '    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">';
+                html += '      <button type="button" onclick="answerQuizTF(true)" ' + (ans && ans.evaluated ? 'disabled' : '') + ' class="p-5 rounded-2xl border-2 font-black text-lg transition ' + tCls + '"><i class="fa-solid fa-check-circle ml-1"></i> صح</button>';
+                html += '      <button type="button" onclick="answerQuizTF(false)" ' + (ans && ans.evaluated ? 'disabled' : '') + ' class="p-5 rounded-2xl border-2 font-black text-lg transition ' + fCls + '"><i class="fa-solid fa-times-circle ml-1"></i> خطأ</button>';
+                html += '    </div>';
+            } else {
+                const txt = (ans && ans.text) ? ans.text : '';
+                const showM = (ans && ans.showModel) ? true : false;
+                html += '    <div class="space-y-4">';
+                html += '      <textarea rows="4" oninput="saveQuizEssay(this.value)" placeholder="اكتب إجابتك هنا..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-brand-accent focus:outline-none text-sm">' + txt + '</textarea>';
+                html += '      <button type="button" onclick="revealQuizEssayModel()" class="bg-brand-accent hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-eye ml-1"></i> إظهار نموذج الإجابة</button>';
+                if (showM) {
+                    html += '      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3">';
+                    html += '        <p class="font-extrabold text-amber-900 text-sm">الإجابة النموذجية:</p>';
+                    html += '        <p class="text-sm text-slate-800 font-semibold">' + q.model + '</p>';
+                    html += '        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-200">';
+                    html += '          <span class="text-xs font-bold text-amber-900 ml-1">قيّم إجابتك:</span>';
+                    html += '          <button type="button" onclick="selfGradeEssay(true)" class="px-4 py-1.5 rounded-lg text-xs font-bold border ' + (ans && ans.evaluated && ans.isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-300') + '">إجابتي صحيحة ✓</button>';
+                    html += '          <button type="button" onclick="selfGradeEssay(false)" class="px-4 py-1.5 rounded-lg text-xs font-bold border ' + (ans && ans.evaluated && !ans.isCorrect ? 'bg-red-600 text-white border-red-600' : 'bg-white text-red-700 border-red-300') + '">تحتاج مراجعة</button>';
+                    html += '        </div>';
+                    html += '      </div>';
+                }
+                html += '    </div>';
+            }
+
+            if (ans && ans.evaluated && q.type !== 'essay') {
+                const fbCls = ans.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900';
+                html += '    <div class="mt-5 p-4 rounded-2xl border text-sm ' + fbCls + '"><p class="font-extrabold mb-1">' + (ans.isCorrect ? 'إجابة صحيحة! أحسنت يا بطل.' : 'إجابة خاطئة، راجع التوضيح:') + '</p><p class="text-xs font-semibold">' + q.exp + '</p></div>';
+            }
+
+            // Navigation Buttons
+            html += '    <div class="flex flex-wrap justify-between items-center gap-3 mt-7 pt-5 border-t border-slate-100">';
+            html += '      <button type="button" onclick="jumpQuiz(' + (quizIndex - 1) + ')" ' + (quizIndex === 0 ? 'disabled' : '') + ' class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold disabled:opacity-40"><i class="fa-solid fa-arrow-right ml-1"></i> السابق</button>';
+            if (quizIndex < activeQuizQuestions.length - 1) {
+                html += '      <button type="button" onclick="jumpQuiz(' + (quizIndex + 1) + ')" class="px-6 py-2.5 rounded-xl bg-brand-indigo hover:bg-indigo-900 text-white text-sm font-bold">التالي <i class="fa-solid fa-arrow-left mr-1"></i></button>';
+            } else {
+                html += '      <button type="button" onclick="finishSubjectQuiz()" class="px-6 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-600 text-white text-sm font-extrabold">إنهاء الاختبار وعرض النتيجة</button>';
+            }
+            html += '    </div>';
+
+            // Navigator Grid
+            html += '    <div class="mt-6 pt-5 border-t border-slate-100">';
+            html += '      <p class="text-xs font-bold text-slate-500 mb-2">التنقل السريع بين أسئلة مادة ' + activeQuizSubject.name + ':</p>';
+            html += '      <div class="flex flex-wrap gap-1.5">';
+            activeQuizQuestions.forEach(function(item, i) {
+                const r = quizResponses[item.id];
+                let bCls = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (i === quizIndex) bCls = 'bg-brand-indigo text-white border-brand-indigo';
+                else if (r && r.evaluated && r.isCorrect) bCls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                else if (r && r.evaluated && !r.isCorrect) bCls = 'bg-red-100 text-red-800 border-red-300';
+                html += '<button type="button" onclick="jumpQuiz(' + i + ')" class="w-8 h-8 rounded-lg text-xs font-bold border ' + bCls + '">' + (i + 1) + '</button>';
+            });
+            html += '      </div>';
+            html += '    </div>';
+
+            html += '  </div></div>';
+            container.innerHTML = html;
+        }
+
+        function jumpQuiz(idx) {
+            if (idx >= 0 && idx < activeQuizQuestions.length) {
+                quizIndex = idx;
+                renderActiveQuizQuestion();
+            }
+        }
+
+        function answerQuizMCQ(optIdx) {
+            const q = activeQuizQuestions[quizIndex];
+            quizResponses[q.id] = { value: optIdx, evaluated: true, isCorrect: optIdx === q.correct };
+            renderActiveQuizQuestion();
+        }
+
+        function answerQuizTF(val) {
+            const q = activeQuizQuestions[quizIndex];
+            quizResponses[q.id] = { value: val, evaluated: true, isCorrect: val === q.correct };
+            renderActiveQuizQuestion();
+        }
+
+        function saveQuizEssay(val) {
+            const q = activeQuizQuestions[quizIndex];
+            if (!quizResponses[q.id]) quizResponses[q.id] = { evaluated: false, showModel: false };
+            quizResponses[q.id].text = val;
+        }
+
+        function revealQuizEssayModel() {
+            const q = activeQuizQuestions[quizIndex];
+            if (!quizResponses[q.id]) quizResponses[q.id] = { evaluated: false, text: '' };
+            quizResponses[q.id].showModel = true;
+            renderActiveQuizQuestion();
+        }
+
+        function selfGradeEssay(isCorrect) {
+            const q = activeQuizQuestions[quizIndex];
+            if (!quizResponses[q.id]) quizResponses[q.id] = { text: '' };
+            quizResponses[q.id].showModel = true;
+            quizResponses[q.id].evaluated = true;
+            quizResponses[q.id].isCorrect = isCorrect;
+            renderActiveQuizQuestion();
+        }
+
+        function finishSubjectQuiz() {
+            clearInterval(quizTimerId);
+            const total = activeQuizQuestions.length;
+            const correct = getQuizScoreCount();
+            const percent = Math.round((correct / total) * 100);
+            const container = document.getElementById('quiz-container');
+
+            let html = '<div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10">';
+            html += '  <div class="text-center mb-8">';
+            html += '    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-3xl"><i class="fa-solid fa-trophy"></i></div>';
+            html += '    <h3 class="text-2xl font-black text-brand-dark">تقرير نتيجة اختبار: ' + activeQuizSubject.name + '</h3>';
+            html += '    <p class="text-slate-600 mt-2">الدرجة: <strong class="text-brand-indigo text-xl">' + correct + ' من ' + total + '</strong> | النسبة المئوية: <strong class="text-emerald-600 text-xl">' + percent + '%</strong></p>';
+            html += '  </div>';
+
+            // Full Answer Review
+            html += '  <div class="space-y-3 mb-8 max-h-96 overflow-y-auto pr-1">';
+            activeQuizQuestions.forEach(function(q, i) {
+                const r = quizResponses[q.id];
+                const ok = r && r.isCorrect === true;
+                html += '    <div class="p-3.5 rounded-2xl border ' + (ok ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200') + ' text-sm">';
+                html += '      <p class="font-bold text-slate-900">' + (i + 1) + '. ' + q.question + '</p>';
+                html += '      <p class="text-xs font-semibold mt-1 ' + (ok ? 'text-emerald-800' : 'text-red-800') + '">' + (ok ? 'إجابتك صحيحة ✓' : 'تحتاج مراجعة — ' + (q.type === 'essay' ? q.model : q.exp)) + '</p>';
+                html += '    </div>';
+            });
+            html += '  </div>';
+
+            html += '  <div class="flex flex-wrap justify-center gap-3">';
+            html += '    <button type="button" onclick="startSubjectQuiz(\'' + activeQuizSubject.id + '\')" class="bg-brand-indigo hover:bg-indigo-900 text-white px-6 py-3 rounded-xl font-bold"><i class="fa-solid fa-rotate-right ml-1"></i> إعادة اختبار ' + activeQuizSubject.short + '</button>';
+            html += '    <button type="button" onclick="renderQuizSubjectSelection()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-6 py-3 rounded-xl font-extrabold"><i class="fa-solid fa-grid-2 ml-1"></i> اختيار مادة أخرى</button>';
+            html += '  </div>';
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        /* =====================================================================
+           6. INITIALIZATION & UI HELPERS
+        ===================================================================== */
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(function() { t.classList.add('hidden'); }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate Add Model Subject Select
+            const sel = document.getElementById('custom-model-subject');
+            subjects.forEach(function(s) {
+                sel.innerHTML += '<option value="' + s.id + '">' + s.name + '</option>';
+            });
+
+            generateAll70Models();
+            renderSubjectFilterPills();
+            renderModelsGrid();
+            renderQuizSubjectSelection();
+        });
+    </script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function (err) { console.log("SW registration failed", err); });
+        });
+      }
+    </script>
+</body>
+</html>

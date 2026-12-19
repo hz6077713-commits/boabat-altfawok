@@ -1,0 +1,16 @@
+{
+  "id": ".",
+  "name": "بوابة التفوق - تالتة إعدادي 2027",
+  "short_name": "بوابة التفوق",
+  "description": "بوابة التفوق التعليمية للصف الثالث الإعدادي - إعداد أحمد عثمان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
